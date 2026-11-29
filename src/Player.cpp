@@ -45,6 +45,6 @@ void Player::playerController(float dt) {
     WorldPosition.y += movement.y * getSpeed() * dt;
     WorldPosition.x += movement.x * getSpeed() * dt;
 
-
+    // Working on collision checks
     
 }
