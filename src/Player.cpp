@@ -22,6 +22,8 @@ void Player::renderPlayer(Camera cam) {
 
 void Player::playerController(float dt) {
 
+
+    // Mouse aiming
     Vec2 mxy = mousePosition();
 
     mxy.x *= scaleX;  //scaleX
@@ -32,6 +34,7 @@ void Player::playerController(float dt) {
 
     setTrans(targetAngle);
 
+    // Movement 
     Vec2 movement;
 
     if(keyIsPressed(KEY_W)) {movement.y += Vec2::up.y;}
