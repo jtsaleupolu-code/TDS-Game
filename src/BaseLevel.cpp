@@ -34,7 +34,7 @@ void BaseLevel::Load(const std::string &filename) {
         std::string cell;
         int currentWidth = 0;
         while(std::getline(ss, cell, ',')) {
-            printf(" %i ", std::stoi(cell));
+            //printf(" %i ", std::stoi(cell));
             newTiles.push_back(std::stoi(cell));
             
             currentWidth++;

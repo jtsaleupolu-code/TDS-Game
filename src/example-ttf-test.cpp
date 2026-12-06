@@ -58,9 +58,7 @@ void init() {
     level.tilemap.setTileSet(levelTex);
     level.Load("./assets/BasicTileMap2.csv");
     level.tilemap.setDefaultTileDef();
-    for (int i = 0; i < 4; i++) {
-        printf("TileMap def %i: %s\n", i, level.tilemap.getTileDef(i) ? "true" : "false");
-    }
+    //for (int i = 0; i < 4; i++) {printf("TileMap def %i: %s\n", i, level.tilemap.getTileDef(i) ? "true" : "false");}
     
 
     tempLevel = loadTexture("./assets/tempLevel.png");
@@ -70,17 +68,16 @@ void init() {
 
 // Update Game
 void update(float dt) {
-    // update player rotation -- shooting
+    // update player rotation, worldPos,...
     p1.playerController(level, dt);
-
+    // update camera position
     camera.Follow(p1.getWorldPos(), dt);
 
     deltaCount = dt;
 
     rendTimer += dt;
 
-    // update level -- traversal
-    // need to sort out tile mapping
+    // update level
     
     
 }
@@ -95,16 +92,6 @@ void render(float lag) {
 
     // render player
     p1.renderPlayer(camera);
-
-
-    /*drawText(50, 50, "Testing", 255, 0, 0, 255, swansea, 15);
-    drawText(50, 250, "Test2", 0, 128, 0, 255, swansea, 30);
-    drawText(50, 450, "Test3", 0, 0, 0, 255, swansea, 60, getTimeInSeconds() * 180.0f);
-    drawText(250, 50, "Test4", 255, 0, 0, 255, swansea, 15);
-    drawText(450, 50, "Test5", 64, 0, 64, 255, swansea, 15);
-    char timer[200];
-    sprintf(timer, "time: %f", getTimeInSeconds());
-    drawText(50, 150, timer, 64, 0, 64, 255, swansea, 15);*/
 
 
     // debug screen display

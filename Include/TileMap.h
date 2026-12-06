@@ -69,20 +69,15 @@ class TileMap {
         }
 
         bool IsSolidAtWorldPos(float x, float y) {
-
             int tileX = x / 32;
             int tileY = y / 32;
             //printf("tileX: %i  tileY: %i\n", tileX, tileY);
-            //printf("in isSolidAtworldPos\n");
-
             return IsSolid(tileX, tileY);
         }
 
         bool IsSolid(int tileX, int tileY) {
             int tileID = getTileValue(tileY * width + tileX);
-            //printf("running through is solid in tilemap.h\n");
             //printf("tileDef %i isSolid  = %s\n", tileID, tileDefs[tileID].solid ? "true" : "false");
-
             return tileDefs[tileID].solid;
         }
 
@@ -93,9 +88,7 @@ class TileMap {
             tileDefs.push_back(TileDef{false});
             tileDefs.push_back(TileDef{false});
             tileDefs.push_back(TileDef{true});
-            for (TileDef a : tileDefs) {
-                printf("Inserted %s into tileDefs\n", a.solid ? "true" : "false");
-            }
+            //for (TileDef a : tileDefs) {printf("Inserted %s into tileDefs\n", a.solid ? "true" : "false");}
         }
 
         bool getTileDef(int &x) {

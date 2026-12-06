@@ -51,8 +51,11 @@ void Player::playerController(BaseLevel &level, float dt) {
         WorldPosition.y + movement.y * getSpeed() * dt, 
         WorldPosition.x + movement.x * getSpeed() * dt);
 
+    // need to update a rect around player -- potentially boundingbox
+
     if (level.IsBlocked(newPos)) {
         printf("In a solid Block\n");
+
     }
 
     WorldPosition.y += movement.y * getSpeed() * dt;
