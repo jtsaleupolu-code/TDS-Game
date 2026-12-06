@@ -4,6 +4,11 @@
 #include <vector>
 #include <sstream>
 
+bool BaseLevel::IsBlocked(Vec2 pos) {
+    //printf("in isBlock: xVal: %f, yVal: %f\n", pos.x, pos.y);
+    return tilemap.IsSolidAtWorldPos(pos.x, pos.y);
+}
+
 void BaseLevel::Load(const std::string &filename) {
 
     // get csv file and open

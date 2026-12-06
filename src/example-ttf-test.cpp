@@ -57,6 +57,11 @@ void init() {
 
     level.tilemap.setTileSet(levelTex);
     level.Load("./assets/BasicTileMap2.csv");
+    level.tilemap.setDefaultTileDef();
+    for (int i = 0; i < 4; i++) {
+        printf("TileMap def %i: %s\n", i, level.tilemap.getTileDef(i) ? "true" : "false");
+    }
+    
 
     tempLevel = loadTexture("./assets/tempLevel.png");
 
@@ -66,7 +71,7 @@ void init() {
 // Update Game
 void update(float dt) {
     // update player rotation -- shooting
-    p1.playerController(dt);
+    p1.playerController(level, dt);
 
     camera.Follow(p1.getWorldPos(), dt);
 

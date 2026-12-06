@@ -14,6 +14,8 @@ class BaseLevel {
     public:
         TileMap tilemap;
 
+        bool IsBlocked(Vec2 pos);
+
         void Load(const std::string &filename);
         void Update(float dt);
         void Render(Camera& camera);

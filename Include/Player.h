@@ -5,6 +5,7 @@
 #include <transform.h>
 #include <collision.h>
 #include <Camera.h>
+#include <BaseLevel.h>
 #include <vector>
 
 
@@ -45,7 +46,7 @@ class Player {
         void setWorldPos(Vec2 pos);
         // functions
         void renderPlayer(Camera cam);
-        void playerController(float dt);
+        void playerController(BaseLevel &level, float dt);
 
 
 };

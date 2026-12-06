@@ -20,7 +20,7 @@ void Player::renderPlayer(Camera cam) {
     drawTexture(tex, ScreenPos, getTrans().localScale, getTrans().localAngle);
 }
 
-void Player::playerController(float dt) {
+void Player::playerController(BaseLevel &level, float dt) {
 
 
     // Mouse aiming
@@ -30,7 +30,7 @@ void Player::playerController(float dt) {
     mxy.y *= scaleY;  //scaleY
     //printf("WorldPos of player: %d\n", WorldPosition);
     Vec2 forward = mxy - getTrans().localPosition; // WorldPosition;//
-    float targetAngle = atan2(forward.y, forward.x)  * 180.0f / M_PI; 
+    float targetAngle = atan2(forward.y, forward.x) / M_PI * 180.0f; 
 
     setTrans(targetAngle);
 
@@ -45,10 +45,20 @@ void Player::playerController(float dt) {
 
     movement = Normalize(movement);
 
+    // collision check here
+
+    Vec2 newPos = Vec2(
+        WorldPosition.y + movement.y * getSpeed() * dt, 
+        WorldPosition.x + movement.x * getSpeed() * dt);
+
+    if (level.IsBlocked(newPos)) {
+        printf("In a solid Block\n");
+    }
+
     WorldPosition.y += movement.y * getSpeed() * dt;
     WorldPosition.x += movement.x * getSpeed() * dt;
 
     // Working on collision checks
-
+    
     
 }
