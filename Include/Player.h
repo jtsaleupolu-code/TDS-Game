@@ -9,6 +9,7 @@
 #include <vector>
 
 
+
 class Player {
     private:
         Transform transform;
@@ -18,6 +19,8 @@ class Player {
 
         float targetAngle;
         Texture tex;
+
+        Rect playerBounds;
 
         // Bullets owned by player vector
 
@@ -32,6 +35,8 @@ class Player {
         Vec2 getVel() {return velocity;}
         float gettargetAngle() {return targetAngle;}
 
+        Rect getPlayerBounds() {return playerBounds;}
+
         Vec2 getWorldPos() {return WorldPosition;}
         float getSpeed() {return speed;}
         // setters
@@ -40,6 +45,8 @@ class Player {
         void setTex(Texture texture);
         void setVel(Vec2 velocity);
         void setTargetAngle(float targetAngle);
+
+        void updatePlayerBounds(Rect newBounds);
 
         void setSpeed(float s);
 

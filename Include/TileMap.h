@@ -72,14 +72,18 @@ class TileMap {
             int tileX = x / 32;
             int tileY = y / 32;
             //printf("tileX: %i  tileY: %i\n", tileX, tileY);
-            return IsSolid(tileX, tileY);
+
+            int tileID = getTileValue(tileY * width + tileX);
+
+            return tileDefs[tileID].solid;
+            //return IsSolid(tileX, tileY);
         }
 
-        bool IsSolid(int tileX, int tileY) {
+        /*bool IsSolid(int tileX, int tileY) {
             int tileID = getTileValue(tileY * width + tileX);
             //printf("tileDef %i isSolid  = %s\n", tileID, tileDefs[tileID].solid ? "true" : "false");
             return tileDefs[tileID].solid;
-        }
+        }*/
 
         TileSet getTileSet() {return tileSet;}
 

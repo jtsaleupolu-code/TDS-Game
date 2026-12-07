@@ -9,6 +9,8 @@ void Player::setVel(Vec2 velocity) {this->velocity = velocity;}
 void Player::setTargetAngle(float targetAngle) {this->targetAngle = targetAngle;}
 void Player::setSpeed(float s) {this->speed = s;}
 
+void Player::updatePlayerBounds(Rect newBounds) {this->playerBounds = newBounds;}
+
 void Player::setWorldPos(Vec2 pos) {this->WorldPosition = pos;}
 
 
@@ -18,6 +20,8 @@ void Player::renderPlayer(Camera cam) {
     ScreenPos.y = (WorldPosition.y - cam.getPosition().y);
     //drawTexture(tex, getTrans().localPosition - getTrans().localScale/2, getTrans().localScale, getTrans().localAngle);
     drawTexture(tex, ScreenPos, getTrans().localScale, getTrans().localAngle);
+
+    drawRect(ScreenPos.x, ScreenPos.y, playerBounds.width, playerBounds.height, Color::red, getTrans().localAngle);
 }
 
 void Player::playerController(BaseLevel &level, float dt) {
@@ -52,9 +56,12 @@ void Player::playerController(BaseLevel &level, float dt) {
         WorldPosition.x + movement.x * getSpeed() * dt);
 
     // need to update a rect around player -- potentially boundingbox
+    updatePlayerBounds(Rect{newPos.x, newPos.y, getTrans().localScale.x, getTrans().localScale.y});
 
     if (level.IsBlocked(newPos)) {
         printf("In a solid Block\n");
+        //WorldPosition.y = newPos.y;
+        //WorldPosition.x = newPos.x;
 
     }
 

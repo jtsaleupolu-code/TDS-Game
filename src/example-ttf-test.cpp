@@ -94,6 +94,7 @@ void render(float lag) {
     p1.renderPlayer(camera);
 
 
+
     // debug screen display
     char pos[200];
     sprintf(pos, "PlayerPosition   : %f %f", p1.getWorldPos().x, p1.getWorldPos().y);
