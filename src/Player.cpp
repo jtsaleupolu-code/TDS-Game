@@ -21,7 +21,7 @@ void Player::renderPlayer(Camera cam) {
     //drawTexture(tex, getTrans().localPosition - getTrans().localScale/2, getTrans().localScale, getTrans().localAngle);
     drawTexture(tex, ScreenPos, getTrans().localScale, getTrans().localAngle);
 
-    drawRect(ScreenPos.x, ScreenPos.y, playerBounds.width, playerBounds.height, Color::red, getTrans().localAngle);
+    drawRect(ScreenPos.x, ScreenPos.y, playerBounds.width, playerBounds.height, Color::red, 0.0f);
 }
 
 void Player::playerController(BaseLevel &level, float dt) {
@@ -56,7 +56,10 @@ void Player::playerController(BaseLevel &level, float dt) {
         WorldPosition.x + movement.x * getSpeed() * dt);
 
     // need to update a rect around player -- potentially boundingbox
-    updatePlayerBounds(Rect{newPos.x, newPos.y, getTrans().localScale.x, getTrans().localScale.y});
+    updatePlayerBounds(Rect{newPos.x, newPos.y, 30, 30});
+
+    // wanting to do collision check between playerBounds and overlapping tiles
+    // switching to fixed collision box that can be used for enemies
 
     if (level.IsBlocked(newPos)) {
         printf("In a solid Block\n");
