@@ -88,6 +88,13 @@ void BaseLevel::Render(Camera& camera) {
             float screenX = x * 32 - camera.getPosition().x;
             float screenY = y * 32 - camera.getPosition().y;
 
+            // started on fixed texture tearing
+            //int camX = (int)std::round(camera.getPosition().x);
+            //int camY = (int)std::round(camera.getPosition().y);
+            //int screenX = static_cast<int>(x * 32 - camX);
+            //int screenY = static_cast<int>(y * 32 - camY);
+
+
             Vec2 pos = Vec2(screenX, screenY);
             
             // this render not working, might need to work on loading csv

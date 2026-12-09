@@ -24,21 +24,24 @@ void Player::renderPlayer(Camera cam) {
     //drawRect(playerBounds.x - cam.getPosition().x, playerBounds.y - cam.getPosition().y, playerBounds.width, playerBounds.height, Color::red, 0.0f);
 }
 
-void Player::playerController(BaseLevel &level, float dt) {
+void Player::playerController(Camera &camera, BaseLevel &level, float dt) {
 
 
-    // Mouse aiming
+    // Mouse aiming -------------------------------
     Vec2 mxy = mousePosition();
 
-    mxy.x *= scaleX;  //scaleX
-    mxy.y *= scaleY;  //scaleY
-    //printf("WorldPos of player: %d\n", WorldPosition);
-    Vec2 forward = mxy - getTrans().localPosition; // WorldPosition;//
+    mxy.x *= scaleX;
+    mxy.y *= scaleY;
+
+    mxy.x += camera.getPosition().x;
+    mxy.y += camera.getPosition().y;
+
+    Vec2 forward = mxy - WorldPosition;
     float targetAngle = atan2(forward.y, forward.x) / M_PI * 180.0f; 
 
     setTrans(targetAngle);
 
-    // Movement 
+    // Movement  ----------------------------
     Vec2 movement;
 
     if(keyIsPressed(KEY_W)) {movement.y += Vec2::up.y;}
@@ -49,28 +52,22 @@ void Player::playerController(BaseLevel &level, float dt) {
 
     movement = Normalize(movement);
 
-    // collision check here
+    // collision checks
 
-    Vec2 newPos; // = Vec2(WorldPosition.x + movement.x * getSpeed() * dt,WorldPosition.y + movement.y * getSpeed() * dt);
+    // wall collisions -----------------------------
+
+    Vec2 newPos;
 
     newPos = WorldPosition;
     newPos.x += movement.x * getSpeed() * dt;
     Rect newRect = getPlayerBounds();
     newRect.x = newPos.x + 15;
-    if (!level.IsBlockedRect(newRect)) {
-        //printf("In a solid Block\n");
-        //WorldPosition.y += movement.y * getSpeed() * dt;
-        WorldPosition.x = newPos.x;
-    }
+    if (!level.IsBlockedRect(newRect)) {WorldPosition.x = newPos.x;}
 
-    //newPos = WorldPosition;
     newPos.y += movement.y * getSpeed() * dt;
     newRect = getPlayerBounds();
     newRect.y = newPos.y + 5;
-    if (!level.IsBlockedRect(newRect)) {
-        //WorldPosition.x += movement.x * getSpeed() * dt;
-        WorldPosition.y = newPos.y;
-    }
+    if (!level.IsBlockedRect(newRect)) {WorldPosition.y = newPos.y;}
 
     updatePlayerBounds(Rect{WorldPosition.x + 15, WorldPosition.y + 5, 30, 30});
 

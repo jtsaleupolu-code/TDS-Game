@@ -27,8 +27,8 @@ int LOGICAL_H = 360;
 int WINDOW_WIDTH = 1280;
 int WINDOW_HEIGHT = 720;
 
-float scaleX = (float)LOGICAL_W / WINDOW_WIDTH;
-float scaleY = (float)LOGICAL_H / WINDOW_HEIGHT;
+float scaleX = (float)LOGICAL_W / (float)WINDOW_WIDTH;
+float scaleY = (float)LOGICAL_H / (float)WINDOW_HEIGHT;
 
 // AppInit - runs once at startup.
 SDL_AppResult SDL_AppInit(void **appstate, int argc, char *argv[]) {

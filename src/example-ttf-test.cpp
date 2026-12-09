@@ -71,7 +71,7 @@ void init() {
 // Update Game
 void update(float dt) {
     // update player rotation, worldPos,...
-    p1.playerController(level, dt);
+    p1.playerController(camera, level, dt);
     // update camera position
     camera.Follow(p1.getWorldPos(), dt);
 

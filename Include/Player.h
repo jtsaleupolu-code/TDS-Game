@@ -53,7 +53,7 @@ class Player {
         void setWorldPos(Vec2 pos);
         // functions
         void renderPlayer(Camera cam);
-        void playerController(BaseLevel &level, float dt);
+        void playerController(Camera &camera, BaseLevel &level, float dt);
 
 
 };
