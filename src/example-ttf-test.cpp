@@ -33,7 +33,7 @@ void init() {
     //gameLoop = GAME_LOOP_FIXED;
     //SDL_HideCursor();
     try {
-        Transform trans(nullptr, Vec2(LOGICAL_W/2, LOGICAL_H/2), 0.0f, Vec2(60, 40));  //LOGICAL_W/2, LOGICAL_H/2
+        Transform trans(nullptr, Vec2(LOGICAL_W/2 - 30, LOGICAL_H/2 - 20), 0.0f, Vec2(60, 40));  //LOGICAL_W/2, LOGICAL_H/2
 
         //p1.setTrans(trans);
         //hero.getTransform() = trans;
@@ -44,6 +44,7 @@ void init() {
         //p1.setTex(PlayerTex);
         p1 = Player(trans, PlayerTex);
         p1.setWorldPos(Vec2(140,140));
+        p1.updatePlayerBounds(Rect{140 + 15, 140 + 5, 30, 30});
 
         // load level
         /*levelTexture = loadTexture("./assets/Levels/tempLevel.png");
@@ -59,6 +60,7 @@ void init() {
     level.Load("./assets/BasicTileMap2.csv");
     level.tilemap.setDefaultTileDef();
     //for (int i = 0; i < 4; i++) {printf("TileMap def %i: %s\n", i, level.tilemap.getTileDef(i) ? "true" : "false");}
+    
     
 
     tempLevel = loadTexture("./assets/tempLevel.png");

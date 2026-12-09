@@ -69,14 +69,29 @@ class TileMap {
         }
 
         bool IsSolidAtWorldPos(float x, float y) {
-            int tileX = x / 32;
-            int tileY = y / 32;
+            //int tileX = x / 32;
+            //int tileY = y / 32;
             //printf("tileX: %i  tileY: %i\n", tileX, tileY);
 
-            int tileID = getTileValue(tileY * width + tileX);
+            //int tileID = getTileValue(tileY * width + tileX);
+            int tileID = getTileValue(y * width + x);
 
             return tileDefs[tileID].solid;
             //return IsSolid(tileX, tileY);
+        }
+
+        bool IsSolid(Rect rect) {
+            int left = rect.x / 32;
+            int right = (rect.x + rect.width - 1) / 32;
+            int top = rect.y / 32;
+            int bottom = (rect.y + rect.height - 1) / 32;
+
+            for (int y = top; y <= bottom; y++) {
+                for (int x = left; x <= right; x++) {
+                    if (IsSolidAtWorldPos(x,y)) {return true;}
+                }
+            }
+            return false;
         }
 
         /*bool IsSolid(int tileX, int tileY) {

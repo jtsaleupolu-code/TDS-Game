@@ -3,6 +3,7 @@
 
 #include <TileMap.h>
 #include <Camera.h>
+#include <engine.h>
 
 /*
 So far level is just a tile map but
@@ -15,6 +16,7 @@ class BaseLevel {
         TileMap tilemap;
 
         bool IsBlocked(Vec2 pos);
+        bool IsBlockedRect(Rect playerBounds);
 
         void Load(const std::string &filename);
         void Update(float dt);

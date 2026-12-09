@@ -21,7 +21,7 @@ void Player::renderPlayer(Camera cam) {
     //drawTexture(tex, getTrans().localPosition - getTrans().localScale/2, getTrans().localScale, getTrans().localAngle);
     drawTexture(tex, ScreenPos, getTrans().localScale, getTrans().localAngle);
 
-    drawRect(ScreenPos.x, ScreenPos.y, playerBounds.width, playerBounds.height, Color::red, 0.0f);
+    //drawRect(playerBounds.x - cam.getPosition().x, playerBounds.y - cam.getPosition().y, playerBounds.width, playerBounds.height, Color::red, 0.0f);
 }
 
 void Player::playerController(BaseLevel &level, float dt) {
@@ -51,25 +51,30 @@ void Player::playerController(BaseLevel &level, float dt) {
 
     // collision check here
 
-    Vec2 newPos = Vec2(
-        WorldPosition.y + movement.y * getSpeed() * dt, 
-        WorldPosition.x + movement.x * getSpeed() * dt);
+    Vec2 newPos; // = Vec2(WorldPosition.x + movement.x * getSpeed() * dt,WorldPosition.y + movement.y * getSpeed() * dt);
 
-    // need to update a rect around player -- potentially boundingbox
-    updatePlayerBounds(Rect{newPos.x, newPos.y, 30, 30});
-
-    // wanting to do collision check between playerBounds and overlapping tiles
-    // switching to fixed collision box that can be used for enemies
-
-    if (level.IsBlocked(newPos)) {
-        printf("In a solid Block\n");
-        //WorldPosition.y = newPos.y;
-        //WorldPosition.x = newPos.x;
-
+    newPos = WorldPosition;
+    newPos.x += movement.x * getSpeed() * dt;
+    Rect newRect = getPlayerBounds();
+    newRect.x = newPos.x + 15;
+    if (!level.IsBlockedRect(newRect)) {
+        //printf("In a solid Block\n");
+        //WorldPosition.y += movement.y * getSpeed() * dt;
+        WorldPosition.x = newPos.x;
     }
 
-    WorldPosition.y += movement.y * getSpeed() * dt;
-    WorldPosition.x += movement.x * getSpeed() * dt;
+    //newPos = WorldPosition;
+    newPos.y += movement.y * getSpeed() * dt;
+    newRect = getPlayerBounds();
+    newRect.y = newPos.y + 5;
+    if (!level.IsBlockedRect(newRect)) {
+        //WorldPosition.x += movement.x * getSpeed() * dt;
+        WorldPosition.y = newPos.y;
+    }
+
+    updatePlayerBounds(Rect{WorldPosition.x + 15, WorldPosition.y + 5, 30, 30});
+
+    
 
     // Working on collision checks
     

@@ -9,6 +9,11 @@ bool BaseLevel::IsBlocked(Vec2 pos) {
     return tilemap.IsSolidAtWorldPos(pos.x, pos.y);
 }
 
+bool BaseLevel::IsBlockedRect(Rect playerBounds) {
+    return tilemap.IsSolid(playerBounds);
+}
+
+
 void BaseLevel::Load(const std::string &filename) {
 
     // get csv file and open
