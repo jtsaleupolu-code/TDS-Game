@@ -6,7 +6,9 @@
 #include <collision.h>
 #include <Camera.h>
 #include <BaseLevel.h>
+#include <Weapon.h>
 #include <vector>
+#include <memory>
 
 
 class Player {
@@ -21,6 +23,7 @@ class Player {
 
         Rect playerBounds;
 
+        std::unique_ptr<Weapon> weapon;
         // Bullets owned by player vector
 
     public:
@@ -38,12 +41,15 @@ class Player {
 
         Vec2 getWorldPos() {return WorldPosition;}
         float getSpeed() {return speed;}
+
         // setters
         void setTrans(Transform transform);
         void setTrans(float angle);
         void setTex(Texture texture);
         void setVel(Vec2 velocity);
         void setTargetAngle(float targetAngle);
+
+        void setWeapon(std::unique_ptr<Weapon> newWeapon);
 
         void updatePlayerBounds(Rect newBounds);
 

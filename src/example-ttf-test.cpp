@@ -1,10 +1,14 @@
 #include <engine.h>
 #include <iostream>
+#include <memory>
+#include <string>
 
 #include <Player.h>
 #include <Camera.h>
 #include <BaseLevel.h>
-#include <string>
+#include <Weapon.h>
+
+
 using namespace std;
 
 // Swansea TTF font
@@ -30,40 +34,33 @@ int renderFrames = 0;
 // Initialise (called once at start)
 void init() {
     setWindowTitle("Massey - Font Test");
-    //gameLoop = GAME_LOOP_FIXED;
+
     //SDL_HideCursor();
+
+    // set up player ------------------------
     try {
         Transform trans(nullptr, Vec2(LOGICAL_W/2 - 30, LOGICAL_H/2 - 20), 0.0f, Vec2(60, 40));  //LOGICAL_W/2, LOGICAL_H/2
 
-        //p1.setTrans(trans);
-        //hero.getTransform() = trans;
-
-        printf("%f \n", p1.getTrans().localScale.x);
         PlayerTex = loadTexture("./assets/character/Top_Down_Survivor/rifle/move/survivor-move_rifle_0.png");
         
-        //p1.setTex(PlayerTex);
-        p1 = Player(trans, PlayerTex);
+        p1.setTrans(trans);
+        p1.setTex(PlayerTex);
+        p1.setWeapon(std::make_unique<AssaultRifle>());
         p1.setWorldPos(Vec2(140,140));
         p1.updatePlayerBounds(Rect{140 + 15, 140 + 5, 30, 30});
+    } catch (const char* msg) {std::cout << "Error loading player data: " << msg;}
 
-        // load level
-        /*levelTexture = loadTexture("./assets/Levels/tempLevel.png");
-        level.setTex(levelTexture);
-        level.getTransform().localScale = Vec2(1920, 1080);
-        start = getTimeInSeconds();*/
+    // set up Level ------------------------------------------
 
-    } catch (const char* msg) {std::cout << "Error: " << msg;}
+    try {
+        Texture levelTex = loadTexture("./assets/tempTiles.png");
 
-    Texture levelTex = loadTexture("./assets/tempTiles.png");
-
-    level.tilemap.setTileSet(levelTex);
-    level.Load("./assets/BasicTileMap2.csv");
-    level.tilemap.setDefaultTileDef();
-    //for (int i = 0; i < 4; i++) {printf("TileMap def %i: %s\n", i, level.tilemap.getTileDef(i) ? "true" : "false");}
-    
+        level.tilemap.setTileSet(levelTex);
+        level.Load("./assets/BasicTileMap2.csv");
+        level.tilemap.setDefaultTileDef();
+    } catch (const char* msg) {std::cout << "Error loading Level data: " << msg;}
     
 
-    tempLevel = loadTexture("./assets/tempLevel.png");
 
     swansea = loadFont("./assets/fonts/Swansea.ttf");
 }

@@ -3,10 +3,6 @@
 
 
 
-class Projectile {
-
-};
-
 class Weapon {
 
     protected:

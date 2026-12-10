@@ -4,16 +4,25 @@
 #include <TileMap.h>
 #include <Camera.h>
 #include <engine.h>
+#include <vector>
 
 /*
 So far level is just a tile map but
 we can probably add other info like spawn points,
 enemy spawns and some other data
 */
+
+struct Projectile {
+    float speed;
+
+};
+
 class BaseLevel {
 
     public:
         TileMap tilemap;
+
+        std::vector<Projectile> projectiles;
 
         bool IsBlocked(Vec2 pos);
         bool IsBlockedRect(Rect playerBounds);

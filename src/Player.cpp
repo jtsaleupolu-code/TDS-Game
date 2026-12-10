@@ -9,6 +9,8 @@ void Player::setVel(Vec2 velocity) {this->velocity = velocity;}
 void Player::setTargetAngle(float targetAngle) {this->targetAngle = targetAngle;}
 void Player::setSpeed(float s) {this->speed = s;}
 
+void Player::setWeapon(std::unique_ptr<Weapon> newWeapon) {weapon = std::move(newWeapon);}
+
 void Player::updatePlayerBounds(Rect newBounds) {this->playerBounds = newBounds;}
 
 void Player::setWorldPos(Vec2 pos) {this->WorldPosition = pos;}

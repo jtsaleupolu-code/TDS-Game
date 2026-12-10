@@ -1,7 +1,6 @@
 #include <BaseLevel.h>
 #include <fstream>
 #include <string>
-#include <vector>
 #include <sstream>
 
 bool BaseLevel::IsBlocked(Vec2 pos) {
@@ -76,14 +75,9 @@ void BaseLevel::Render(Camera& camera) {
         for (int x = startX; x < endX; x++) {
             if (x < 0 || y < 0) {continue;}
             if (x >= tilemap.getWidth() || y >= tilemap.getHeight()) {continue;}
-            //printf("StartX: %i   StartY: %i   endX: %i    endY: %i \n", startX, startY, endX, endY);
-            //printf("y: %i  x: %i   width: %i \n", y, x, tilemap.getWidth());
-            //printf("Just before renderTile: [%i] \n", (y * tilemap.getWidth() + x));
             
             int tileId;
-            //tileId = tilemap.getTiles()[y * tilemap.getWidth() + x];
             tileId = tilemap.getTileValue(y * tilemap.getWidth() + x);
-            //printf("tileId: %i \n", tileId);
             
             float screenX = x * 32 - camera.getPosition().x;
             float screenY = y * 32 - camera.getPosition().y;
@@ -94,13 +88,11 @@ void BaseLevel::Render(Camera& camera) {
             //int screenX = static_cast<int>(x * 32 - camX);
             //int screenY = static_cast<int>(y * 32 - camY);
 
-
             Vec2 pos = Vec2(screenX, screenY);
             
             // this render not working, might need to work on loading csv
             tilemap.getTileSet().RenderTile(tileId, pos);
             tileCount++;
-            
         }
     }
     char totalTiles[200];

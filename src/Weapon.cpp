@@ -5,7 +5,6 @@
 void RangedWeapon::Attack() {
 
     // 1) spawn projectile if none
-    // 2) 
 }
 
 
