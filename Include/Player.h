@@ -24,7 +24,6 @@ class Player {
         Rect playerBounds;
 
         std::unique_ptr<Weapon> weapon;
-        // Bullets owned by player vector
 
     public:
         Player(Transform transform, Texture texture) : transform(transform), tex(texture) {};

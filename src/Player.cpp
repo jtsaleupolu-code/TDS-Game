@@ -54,6 +54,10 @@ void Player::playerController(Camera &camera, BaseLevel &level, float dt) {
 
     movement = Normalize(movement);
 
+    // Attacking -------------------------------
+
+    if(mouseButtonIsPressed(MOUSE_BUTTON_LEFT)) {weapon->Attack(WorldPosition, targetAngle, level);}
+
     // collision checks
 
     // wall collisions -----------------------------

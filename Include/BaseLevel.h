@@ -14,7 +14,15 @@ enemy spawns and some other data
 
 struct Projectile {
     float speed;
+    float rotation;
+    Vec2 WorldPosition;
+};
 
+class ProjectileManager {
+    public:
+        std::vector<Projectile> projectiles;
+
+        void AddProjectile(Vec2 &worldPosition, float rotation, float projectileSpeed);
 };
 
 class BaseLevel {
@@ -22,7 +30,7 @@ class BaseLevel {
     public:
         TileMap tilemap;
 
-        std::vector<Projectile> projectiles;
+        ProjectileManager projectileManager;
 
         bool IsBlocked(Vec2 pos);
         bool IsBlockedRect(Rect playerBounds);

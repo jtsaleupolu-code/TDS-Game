@@ -3,6 +3,16 @@
 #include <string>
 #include <sstream>
 
+#include <iostream>
+
+
+
+void ProjectileManager::AddProjectile(Vec2 &worldPosition, float rotation, float projectileSpeed) {
+    printf("Adding Projectile\n");
+}
+
+
+
 bool BaseLevel::IsBlocked(Vec2 pos) {
     //printf("in isBlock: xVal: %f, yVal: %f\n", pos.x, pos.y);
     return tilemap.IsSolidAtWorldPos(pos.x, pos.y);

@@ -1,6 +1,8 @@
 #ifndef WEAPON_H_
 #define WEAPON_H_
 
+#include <engine.h>
+#include <BaseLevel.h>
 
 
 class Weapon {
@@ -8,39 +10,42 @@ class Weapon {
     protected:
         int damage;
         float cooldown;
+        float attackSpeed;
     public:
-        Weapon(int damage, float cooldown) : 
-        damage(damage), cooldown(cooldown) {};
+        Weapon(int damage, float cooldown, float attackSpeed) : 
+        damage(damage), cooldown(cooldown), attackSpeed(attackSpeed) {};
 
         virtual ~Weapon() = default;
 
 
-        virtual void Attack() = 0;
+        virtual void Attack(Vec2 &worldPosition, float rotation, BaseLevel &level) = 0;
 };
 
 class RangedWeapon : public Weapon {
     protected:
         float projectileSpeed;
-        float fireRate;
+        //float fireRate;
         int magSize;
         float spread = 0.0f;
     public:
-        RangedWeapon(int damage, float cooldown, float projectileSpeed, float fireRate, int magSize, float spread) : 
-        Weapon(damage, cooldown), projectileSpeed(projectileSpeed), fireRate(fireRate), magSize(magSize), spread(spread) {};
+        RangedWeapon(int damage, float cooldown, float attackSpeed, float projectileSpeed, int magSize, float spread) : 
+        Weapon(damage, cooldown, attackSpeed), projectileSpeed(projectileSpeed), magSize(magSize), spread(spread) {};
 
         ~RangedWeapon() {};
 
-        void Attack() override;
+        void Attack(Vec2 &worldPosition, float rotation, BaseLevel &level) override;
 };
 
 class AssaultRifle : public RangedWeapon {
 
     public:
         AssaultRifle();
-        AssaultRifle(int damage, float cooldown, float projectileSpeed, float fireRate, int magSize, float spread) : 
-        RangedWeapon(damage, cooldown, projectileSpeed, fireRate, magSize, spread) {};
+        AssaultRifle(int damage, float cooldown, float attackSpeed, float projectileSpeed, int magSize, float spread) : 
+        RangedWeapon(damage, cooldown, attackSpeed, attackSpeed, magSize, spread) {};
 
         ~AssaultRifle() {};
+
+        void Attack(Vec2 &worldPosition, float rotation, BaseLevel &level);
 };
 
 
