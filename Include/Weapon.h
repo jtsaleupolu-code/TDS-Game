@@ -18,7 +18,7 @@ class Weapon {
         virtual ~Weapon() = default;
 
 
-        virtual void Attack(Vec2 &worldPosition, float rotation, BaseLevel &level) = 0;
+        virtual void Attack(Vec2 &worldPosition, Vec2 &forward, BaseLevel &level) = 0;
 };
 
 class RangedWeapon : public Weapon {
@@ -33,7 +33,7 @@ class RangedWeapon : public Weapon {
 
         ~RangedWeapon() {};
 
-        void Attack(Vec2 &worldPosition, float rotation, BaseLevel &level) override;
+        void Attack(Vec2 &worldPosition, Vec2 &forward, BaseLevel &level) override;
 };
 
 class AssaultRifle : public RangedWeapon {
@@ -45,7 +45,7 @@ class AssaultRifle : public RangedWeapon {
 
         ~AssaultRifle() {};
 
-        void Attack(Vec2 &worldPosition, float rotation, BaseLevel &level);
+        void Attack(Vec2 &worldPosition, Vec2 &forward, BaseLevel &level);
 };
 
 

@@ -23,7 +23,7 @@ void Player::renderPlayer(Camera cam) {
     //drawTexture(tex, getTrans().localPosition - getTrans().localScale/2, getTrans().localScale, getTrans().localAngle);
     drawTexture(tex, ScreenPos, getTrans().localScale, getTrans().localAngle);
 
-    //drawRect(playerBounds.x - cam.getPosition().x, playerBounds.y - cam.getPosition().y, playerBounds.width, playerBounds.height, Color::red, 0.0f);
+    drawRect(playerBounds.x - cam.getPosition().x, playerBounds.y - cam.getPosition().y, playerBounds.width, playerBounds.height, Color::red, 0.0f);
 }
 
 void Player::playerController(Camera &camera, BaseLevel &level, float dt) {
@@ -55,8 +55,9 @@ void Player::playerController(Camera &camera, BaseLevel &level, float dt) {
     movement = Normalize(movement);
 
     // Attacking -------------------------------
-
-    if(mouseButtonIsPressed(MOUSE_BUTTON_LEFT)) {weapon->Attack(WorldPosition, targetAngle, level);}
+    forward = Normalize(forward);
+    Vec2 playerCentre = {WorldPosition.x + getTrans().localScale.x * 0.5f, WorldPosition.y + getTrans().localScale.y * 0.5f};
+    if(mouseButtonIsPressed(MOUSE_BUTTON_LEFT)) {weapon->Attack(playerCentre, forward, level);}
 
     // collision checks
 

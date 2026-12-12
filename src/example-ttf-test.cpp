@@ -72,6 +72,8 @@ void update(float dt) {
     // update camera position
     camera.Follow(p1.getWorldPos(), dt);
 
+    level.Update(dt);
+
     deltaCount = dt;
 
     rendTimer += dt;

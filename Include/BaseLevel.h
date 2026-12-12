@@ -14,7 +14,7 @@ enemy spawns and some other data
 
 struct Projectile {
     float speed;
-    float rotation;
+    Vec2 forward;
     Vec2 WorldPosition;
 };
 
@@ -22,7 +22,8 @@ class ProjectileManager {
     public:
         std::vector<Projectile> projectiles;
 
-        void AddProjectile(Vec2 &worldPosition, float rotation, float projectileSpeed);
+        void AddProjectile(Vec2 &worldPosition, Vec2 &forward, float projectileSpeed);
+        void Update(float dt);
 };
 
 class BaseLevel {

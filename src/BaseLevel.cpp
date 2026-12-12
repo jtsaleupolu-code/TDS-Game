@@ -7,8 +7,23 @@
 
 
 
-void ProjectileManager::AddProjectile(Vec2 &worldPosition, float rotation, float projectileSpeed) {
+void ProjectileManager::AddProjectile(Vec2 &worldPosition, Vec2 &forward, float projectileSpeed) {
     printf("Adding Projectile\n");
+    while (projectiles.size() > 20) {projectiles.erase(projectiles.begin());}
+    Vec2 right = {-forward.y, forward.x};
+    Vec2 RifleMuzzlePos = worldPosition + forward * 30.0f + right * 10.0f;
+    Projectile newPro = {projectileSpeed, forward, RifleMuzzlePos};
+    projectiles.push_back(newPro);
+}
+
+void ProjectileManager::Update(float dt) {
+    for (Projectile& a : projectiles) {
+        a.WorldPosition.x += a.forward.x * 1000 * dt;
+        a.WorldPosition.y += a.forward.y * 1000 * dt;
+        
+    }
+    //printf("dt: %f\n", dt);
+    
 }
 
 
@@ -65,7 +80,7 @@ void BaseLevel::Load(const std::string &filename) {
 }
 
 void BaseLevel::Update(float dt) {
-
+    projectileManager.Update(dt);
 }
 
 // render tiles from level
@@ -105,6 +120,12 @@ void BaseLevel::Render(Camera& camera) {
             tileCount++;
         }
     }
+
+    for (Projectile a : projectileManager.projectiles) {
+        //Vec2 projectileSpawn = a.WorldPosition + a.forward * 30.0f;
+        fillCircle(a.WorldPosition - camera.getPosition(), 2, Color::yellow);
+    }
+
     char totalTiles[200];
     sprintf(totalTiles, "Tiles rendered: %i", tileCount);
     drawText(10,30,totalTiles,255,255,255,255);
