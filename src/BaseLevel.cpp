@@ -2,6 +2,7 @@
 #include <fstream>
 #include <string>
 #include <sstream>
+#include <bits/stdc++.h>
 
 #include <iostream>
 
@@ -20,8 +21,12 @@ void ProjectileManager::Update(float dt) {
     for (Projectile& a : projectiles) {
         a.WorldPosition.x += a.forward.x * 1000 * dt;
         a.WorldPosition.y += a.forward.y * 1000 * dt;
-        
+
+        // check for collisions and mark them as dead
     }
+
+    // remove any dead projectiles from manager
+
     //printf("dt: %f\n", dt);
     
 }
