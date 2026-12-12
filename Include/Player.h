@@ -41,6 +41,8 @@ class Player {
         Vec2 getWorldPos() {return WorldPosition;}
         float getSpeed() {return speed;}
 
+        Weapon* getWeapon() {return weapon.get();}
+
         // setters
         void setTrans(Transform transform);
         void setTrans(float angle);

@@ -19,6 +19,8 @@ class Weapon {
 
 
         virtual void Attack(Vec2 &worldPosition, Vec2 &forward, BaseLevel &level) = 0;
+
+        void Update(float dt);
 };
 
 class RangedWeapon : public Weapon {

@@ -57,6 +57,7 @@ void Player::playerController(Camera &camera, BaseLevel &level, float dt) {
     // Attacking -------------------------------
     forward = Normalize(forward);
     Vec2 playerCentre = {WorldPosition.x + getTrans().localScale.x * 0.5f, WorldPosition.y + getTrans().localScale.y * 0.5f};
+    getWeapon()->Update(dt);
     if(mouseButtonIsPressed(MOUSE_BUTTON_LEFT)) {weapon->Attack(playerCentre, forward, level);}
 
     // collision checks
