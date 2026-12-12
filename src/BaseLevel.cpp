@@ -19,8 +19,8 @@ void ProjectileManager::AddProjectile(Vec2 &worldPosition, Vec2 &forward, float 
 
 void ProjectileManager::Update(TileMap& tilemap, float dt) {
     for (Projectile& a : projectiles) {
-        a.WorldPosition.x += a.forward.x * 1000 * dt;
-        a.WorldPosition.y += a.forward.y * 1000 * dt;
+        a.WorldPosition.x += a.forward.x * a.speed * dt;
+        a.WorldPosition.y += a.forward.y * a.speed * dt;
 
         // check for collisions and mark them as dead
         int x = a.WorldPosition.x / 32;

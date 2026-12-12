@@ -19,4 +19,4 @@ void AssaultRifle::Attack(Vec2 &worldPosition, Vec2 &forward, BaseLevel &level) 
     this->RangedWeapon::Attack(worldPosition, forward, level);
 }
 
-AssaultRifle::AssaultRifle() : RangedWeapon(10, 1.0f, 10.0f, 3.0f, 20, 0.0f) {}
+AssaultRifle::AssaultRifle() : RangedWeapon(10, 1.0f, 10.0f, 1000.0f, 20, 0.0f) {}
