@@ -39,7 +39,7 @@ class BaseLevel {
 
         void Load(const std::string &filename);
         void Update(float dt);
-        void Render(Camera& camera);
+        void Render(Camera& camera, bool debug);
 };
 
 #endif

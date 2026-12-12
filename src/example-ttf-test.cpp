@@ -28,6 +28,8 @@ float rendTimer = 0.0f;
 
 int renderFrames = 0;
 
+bool debugScreen = false;
+
 
 
 
@@ -78,6 +80,12 @@ void update(float dt) {
 
     rendTimer += dt;
 
+    if (keyReleasedThisFrame(KEY_F3)) {
+        if (debugScreen) {
+            debugScreen = false;
+        } else {debugScreen = true;}
+    }
+
     // update level
     
     
@@ -89,39 +97,42 @@ void render(float lag) {
 
     // render level
     //drawTexture(tempLevel, Rect{0,0,1000,1000}, Rect{10, 10, 1000, 1000}, 0.0f, 255);
-    level.Render(camera);
+    level.Render(camera, debugScreen);
 
     // render player
-    p1.renderPlayer(camera);
+    p1.renderPlayer(camera, debugScreen);
 
 
 
     // debug screen display
-    char pos[200];
-    sprintf(pos, "PlayerPosition   : %f %f", p1.getWorldPos().x, p1.getWorldPos().y);
-    drawText(10, 10, pos, 255, 255, 255, 255);
-    char camPos[200];
-    sprintf(camPos, "CamPosition      : %f %f", camera.getPosition().x, camera.getPosition().y);
-    drawText(10, 20, camPos, 255,255,255,255);
+    if (debugScreen) {
+        char pos[200];
+        sprintf(pos, "PlayerPosition   : %f %f", p1.getWorldPos().x, p1.getWorldPos().y);
+        drawText(10, 10, pos, 255, 255, 255, 255);
+        char camPos[200];
+        sprintf(camPos, "CamPosition      : %f %f", camera.getPosition().x, camera.getPosition().y);
+        drawText(10, 20, camPos, 255,255,255,255);
 
-    float fpsTimer = 0.0f;
-    int frameCount = 0;
-    float currentFPS = 0.0f;
+        float fpsTimer = 0.0f;
+        int frameCount = 0;
+        float currentFPS = 0.0f;
 
-    char fps[200];
-    sprintf(fps, "FPS: %f", (1.0f / deltaCount));
-    drawText(10,40,fps,255,255,255,255);
+        char fps[200];
+        sprintf(fps, "FPS: %f", (1.0f / deltaCount));
+        drawText(10,40,fps,255,255,255,255);
 
-    renderCount++;
-    char renderHtz[200];
-    sprintf(renderHtz, "renderTiming: %i\n", renderFrames);
-    drawText(10,50,renderHtz,255,255,255,255);
-    if (rendTimer >= 1.0f) {
-        
-        renderFrames = renderCount;
-        renderCount = 0;
-        rendTimer = 0.0f;
+        renderCount++;
+        char renderHtz[200];
+        sprintf(renderHtz, "renderTiming: %i\n", renderFrames);
+        drawText(10,50,renderHtz,255,255,255,255);
+        if (rendTimer >= 1.0f) {
+            
+            renderFrames = renderCount;
+            renderCount = 0;
+            rendTimer = 0.0f;
+        }
     }
+    
     
     
 }

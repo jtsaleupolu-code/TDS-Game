@@ -16,14 +16,17 @@ void Player::updatePlayerBounds(Rect newBounds) {this->playerBounds = newBounds;
 void Player::setWorldPos(Vec2 pos) {this->WorldPosition = pos;}
 
 
-void Player::renderPlayer(Camera cam) {
+void Player::renderPlayer(Camera cam, bool debug) {
     Vec2 ScreenPos;
     ScreenPos.x = WorldPosition.x - cam.getPosition().x;
     ScreenPos.y = (WorldPosition.y - cam.getPosition().y);
     //drawTexture(tex, getTrans().localPosition - getTrans().localScale/2, getTrans().localScale, getTrans().localAngle);
     drawTexture(tex, ScreenPos, getTrans().localScale, getTrans().localAngle);
 
-    drawRect(playerBounds.x - cam.getPosition().x, playerBounds.y - cam.getPosition().y, playerBounds.width, playerBounds.height, Color::red, 0.0f);
+    if (debug) {
+        drawRect(playerBounds.x - cam.getPosition().x, playerBounds.y - cam.getPosition().y, playerBounds.width, playerBounds.height, Color::red, 0.0f);
+    }
+    
 }
 
 void Player::playerController(Camera &camera, BaseLevel &level, float dt) {

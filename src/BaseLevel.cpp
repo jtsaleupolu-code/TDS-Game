@@ -105,7 +105,7 @@ void BaseLevel::Update(float dt) {
 }
 
 // render tiles from level
-void BaseLevel::Render(Camera& camera) {
+void BaseLevel::Render(Camera& camera, bool debug) {
     
     // get cameras position
 
@@ -148,7 +148,10 @@ void BaseLevel::Render(Camera& camera) {
         fillCircle(a.WorldPosition - camera.getPosition(), 2, Color::yellow);
     }
 
-    char totalTiles[200];
-    sprintf(totalTiles, "Tiles rendered: %i", tileCount);
-    drawText(10,30,totalTiles,255,255,255,255);
+    if (debug) {
+        char totalTiles[200];
+        sprintf(totalTiles, "Tiles rendered: %i", tileCount);
+        drawText(10,30,totalTiles,255,255,255,255);
+    }
+    
 }
