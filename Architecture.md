@@ -64,8 +64,11 @@ Responsibilities:
 ### Weapons
 
 Hierarchy:
+
 Weapon : damage, cooldown, attackSpeed
+    
     └─ RangedWeapon : projectileSpeed, magsize, spread
+        
         └─ AssualtRifle
 
 RangedWeapon overrides Attack() and uses derived values from AR

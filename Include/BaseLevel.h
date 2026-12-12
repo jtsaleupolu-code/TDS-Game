@@ -16,6 +16,7 @@ struct Projectile {
     float speed;
     Vec2 forward;
     Vec2 WorldPosition;
+    bool dead = false;
 };
 
 class ProjectileManager {
@@ -23,7 +24,7 @@ class ProjectileManager {
         std::vector<Projectile> projectiles;
 
         void AddProjectile(Vec2 &worldPosition, Vec2 &forward, float projectileSpeed);
-        void Update(float dt);
+        void Update(TileMap& tilemap, float dt);
 };
 
 class BaseLevel {
