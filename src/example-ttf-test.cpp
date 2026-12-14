@@ -81,9 +81,7 @@ void update(float dt) {
     rendTimer += dt;
 
     if (keyReleasedThisFrame(KEY_F3)) {
-        if (debugScreen) {
-            debugScreen = false;
-        } else {debugScreen = true;}
+        if (debugScreen) {debugScreen = false;} else {debugScreen = true;}
     }
 
     // update level
