@@ -2,6 +2,8 @@
 #define CHARACTER_H_
 
 #include <engine.h>
+#include <Camera.h>
+#include <BaseLevel.h>
 
 
 class Character {
@@ -17,6 +19,9 @@ class Character {
 
         virtual ~Character() = default;
         
+        virtual void updateBounds(Rect rect) = 0;
+        virtual void render(Camera camera) = 0;
+        virtual void CharacterController(Camera &camera, BaseLevel &level, float dt) = 0;
 };
 
 #endif
