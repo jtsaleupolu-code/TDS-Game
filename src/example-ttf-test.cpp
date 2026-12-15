@@ -4,6 +4,8 @@
 #include <string>
 
 #include <Player.h>
+#include <Enemy.h>
+
 #include <Camera.h>
 #include <BaseLevel.h>
 #include <Weapon.h>
@@ -16,11 +18,14 @@ Font swansea;
 
 Player p1;
 Texture PlayerTex;
+
+Enemy e1;
+
 Camera camera;
 
-Texture tempLevel;
-
 BaseLevel level;
+
+
 
 float deltaCount;
 int renderCount = 0;
@@ -55,6 +60,12 @@ void init() {
         p1.setWeapon(std::make_unique<AssaultRifle>());
         p1.setWorldPosition(Vec2(140,140));
         p1.updateBounds(Rect{140 + 15, 140 + 5, 30, 30});
+
+        Texture enemyTex = loadTexture("./assets/character/TempCharacterV2.png");
+        e1.setTransform(trans);
+        e1.setSprite(enemyTex);
+        e1.setWorldPosition(Vec2(280, 280));
+        e1.updateBounds(Rect{280 + 15, 280 + 5, 30, 30});
     } catch (const char* msg) {std::cout << "Error loading player data: " << msg;}
 
     // set up Level ------------------------------------------
@@ -76,7 +87,9 @@ void init() {
 void update(float dt) {
     // update player rotation, worldPos,...
     //p1.playerController(camera, level, dt);
-    p1.CharacterController(camera, level, dt);
+    p1.PlayerController(camera, level, dt);
+
+    e1.EnemyController(camera, p1, level, dt);
 
     // update camera position
     camera.Follow(p1.getWorldPosition(), dt);
@@ -101,12 +114,13 @@ void render(float lag) {
     clear(0,0,0);
 
     // render level
-    //drawTexture(tempLevel, Rect{0,0,1000,1000}, Rect{10, 10, 1000, 1000}, 0.0f, 255);
     level.Render(camera, debugScreen);
 
     // render player
     //p1.renderPlayer(camera, debugScreen);
     p1.render(camera, debugScreen);
+
+    e1.render(camera, debugScreen);
 
 
 

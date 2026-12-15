@@ -35,10 +35,12 @@ class Character {
         void setTargetAngle(float t);
         void setSprite(Texture s);
         void setBounds(Rect b);
+
+        void render(Camera camera, bool debug);
         
         virtual void updateBounds(Rect rect) = 0;
-        virtual void render(Camera camera, bool debug) = 0;
-        virtual void CharacterController(Camera &camera, BaseLevel &level, float dt) = 0;
+        //virtual void render(Camera camera, bool debug) = 0;
+        //virtual void CharacterController(Camera &camera, BaseLevel &level, float dt) = 0;
 };
 
 #endif

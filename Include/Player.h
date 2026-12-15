@@ -97,8 +97,8 @@ class Player : public Character {
 
         // functions
         void updateBounds(Rect rect) override;
-        void render(Camera camera, bool debug) override;
-        void CharacterController(Camera &camera, BaseLevel &level, float dt) override;
+        //void render(Camera camera, bool debug) override;
+        void PlayerController(Camera &camera, BaseLevel &level, float dt);
 
 };
 

@@ -87,7 +87,7 @@ void Player::setWeapon(std::unique_ptr<Weapon> newWeapon) {weapon = std::move(ne
 
 void Player::updateBounds(Rect rect) {this->bounds = rect;}
 
-void Player::CharacterController(Camera &camera, BaseLevel &level, float dt) {
+void Player::PlayerController(Camera &camera, BaseLevel &level, float dt) {
     // Mouse aiming -------------------------------
     Vec2 mxy = mousePosition();
 
@@ -141,7 +141,7 @@ void Player::CharacterController(Camera &camera, BaseLevel &level, float dt) {
 
 }
 
-void Player::render(Camera camera, bool debug) {
+/*void Player::render(Camera camera, bool debug) {
     Vec2 ScreenPos;
     ScreenPos.x = WorldPosition.x - camera.getPosition().x;
     ScreenPos.y = (WorldPosition.y - camera.getPosition().y);
@@ -151,4 +151,4 @@ void Player::render(Camera camera, bool debug) {
     if (debug) {
         drawRect(bounds.x - camera.getPosition().x, bounds.y - camera.getPosition().y, bounds.width, bounds.height, Color::red, 0.0f);
     }
-}
+}*/
