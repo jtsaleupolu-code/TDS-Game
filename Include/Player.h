@@ -10,8 +10,10 @@
 #include <vector>
 #include <memory>
 
+#include <Character.h>
 
-class Player {
+
+/*class Player {
     private:
         Transform transform;
         Vec2 WorldPosition;
@@ -61,6 +63,42 @@ class Player {
         void renderPlayer(Camera cam, bool debug);
         void playerController(Camera &camera, BaseLevel &level, float dt);
 
+
+};*/
+
+class Player : public Character {
+    private:
+        Vec2 velocity;
+        float speed = 100;
+
+
+        std::unique_ptr<Weapon> weapon;
+
+    public:
+        //Player(Transform transform, Texture texture) : transform(transform), tex(texture) {};
+        Player(Transform transform, Vec2 WorldPosition, float TargetAngle, Texture sprite, Rect bounds) : 
+        Character(transform, WorldPosition, TargetAngle, sprite, bounds) {};
+        Player() : Character() {};
+        ~Player() {};
+
+        // getters
+        Vec2 getVel() {return velocity;}
+        float getSpeed() {return speed;}
+        Weapon* getWeapon() {return weapon.get();}
+
+        // setters
+        void setVel(Vec2 velocity);
+        void setSpeed(float s);
+        void setWeapon(std::unique_ptr<Weapon> newWeapon);
+
+        //void updatePlayerBounds(Rect newBounds);
+        //void renderPlayer(Camera cam, bool debug);
+        //void playerController(Camera &camera, BaseLevel &level, float dt);
+
+        // functions
+        void updateBounds(Rect rect) override;
+        void render(Camera camera, bool debug) override;
+        void CharacterController(Camera &camera, BaseLevel &level, float dt) override;
 
 };
 

@@ -45,11 +45,16 @@ void init() {
 
         PlayerTex = loadTexture("./assets/character/Top_Down_Survivor/rifle/move/survivor-move_rifle_0.png");
         
-        p1.setTrans(trans);
+        /*p1.setTrans(trans);
         p1.setTex(PlayerTex);
         p1.setWeapon(std::make_unique<AssaultRifle>());
         p1.setWorldPos(Vec2(140,140));
-        p1.updatePlayerBounds(Rect{140 + 15, 140 + 5, 30, 30});
+        p1.updatePlayerBounds(Rect{140 + 15, 140 + 5, 30, 30});*/
+        p1.setTransform(trans);
+        p1.setSprite(PlayerTex);
+        p1.setWeapon(std::make_unique<AssaultRifle>());
+        p1.setWorldPosition(Vec2(140,140));
+        p1.updateBounds(Rect{140 + 15, 140 + 5, 30, 30});
     } catch (const char* msg) {std::cout << "Error loading player data: " << msg;}
 
     // set up Level ------------------------------------------
@@ -70,9 +75,11 @@ void init() {
 // Update Game
 void update(float dt) {
     // update player rotation, worldPos,...
-    p1.playerController(camera, level, dt);
+    //p1.playerController(camera, level, dt);
+    p1.CharacterController(camera, level, dt);
+
     // update camera position
-    camera.Follow(p1.getWorldPos(), dt);
+    camera.Follow(p1.getWorldPosition(), dt);
 
     level.Update(dt);
 
@@ -98,14 +105,15 @@ void render(float lag) {
     level.Render(camera, debugScreen);
 
     // render player
-    p1.renderPlayer(camera, debugScreen);
+    //p1.renderPlayer(camera, debugScreen);
+    p1.render(camera, debugScreen);
 
 
 
     // debug screen display
     if (debugScreen) {
         char pos[200];
-        sprintf(pos, "PlayerPosition   : %f %f", p1.getWorldPos().x, p1.getWorldPos().y);
+        sprintf(pos, "PlayerPosition   : %f %f", p1.getWorldPosition().x, p1.getWorldPosition().y);
         drawText(10, 10, pos, 255, 255, 255, 255);
         char camPos[200];
         sprintf(camPos, "CamPosition      : %f %f", camera.getPosition().x, camera.getPosition().y);

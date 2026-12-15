@@ -43,22 +43,35 @@ Responsibilities:
 - AddProjectile: adding new projectiles to vector
 - Updating projectile positions
 
+## Character
+
+**Abstract class**
+Owns:
+- transform
+- WorldPosition
+- TargetAngle
+- sprite
+- bounds
+
+Responsibilities:
+- getters/setters
+- virtual updateBounds
+- virtual render
+- virutal CharacterController
+
 
 ## Player
 
+**Derived from Character**
+
 Owns:
-- Transform
-- World Position
 - Speed
-- Target Angle
-- Texture
-- Player Bounds: Collisions
 - Weapon
 
 Responsibilities:
-- Player controller
-- Rendering Player
-- updating player bounds
+- Player controller: Overridee
+- Rendering Player: Override
+- updating player bounds: Override
 - getters and setters
 
 ### Weapons
