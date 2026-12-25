@@ -60,7 +60,7 @@ Responsibilities:
 - virutal CharacterController
 
 
-## Player
+### Player
 
 **Derived from Character**
 
@@ -73,6 +73,18 @@ Responsibilities:
 - Rendering Player: Override
 - updating player bounds: Override
 - getters and setters
+
+### Enemy
+
+**Dervived from Character**
+
+Owns: 
+- speed
+
+Responsibilities:
+- EnemyController: Update enemy
+- Render 
+
 
 ### Weapons
 
@@ -95,3 +107,12 @@ Owns:
 
 Responsibilites:
 - Follows a target position, usually player world Position
+
+
+## To-do list
+
+- Need to create finite state machine for a base class enemy
+    
+    └─ This includes a follow state, idle state, ... etc
+
+- Need to organise a path finding system

@@ -20,6 +20,15 @@ class Enemy : public Character {
 
         void setSpeed(float s);
 
+
+        // THESE TO BE PUT IN ENEMY CONTROLLER: THESE ARE BASE STATES.
+        // states for a state machine
+        // follow state
+        // path find state
+        // maybe, listening state
+
+
+
         void updateBounds(Rect rect) override;
         //void render(Camera camera, bool debug) override;
         void EnemyController(Camera &camera, Player &player, BaseLevel &level, float dt);
